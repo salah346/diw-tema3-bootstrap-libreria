@@ -1,8 +1,8 @@
-/* ==========================================================================
+/* 
    Tema 3: CSS · Librería Kursaal · Salah Rachid Al-saleh
    Bootstrap 5.3 se carga desde CDN; aquí sólo están los estilos del proyecto.
    Cada bloque indica el selector y las propiedades trabajadas.
-   ========================================================================== */
+  */
 @import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css");
 
 /* 1. SELECTORES UNIVERSAL Y DE ELEMENTO */

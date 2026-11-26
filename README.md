@@ -4,11 +4,7 @@ Proyecto de la asignatura **Diseño de Interfaces Web** (IES Kursaal, Cádiz).
 Consiste en una **web de venta de libros con carrito, facturas y detalles de envío**,
 elaborada con **Bootstrap 5.3** y una hoja de estilos propia.
 
-> Nota: siguiendo las indicaciones del alumno, **no se incluye el apartado
-> “Preguntas del docente (hasta 20%)”** de la rúbrica. El resto de criterios sí
-> se trabaja: comentarios en el código y repositorio (10%), nivel técnico con
-> plantillas de Bootstrap (30%), cobertura del temario CSS (30%) y aspecto
-> formal (10%).
+
 
 ## Cómo verlo
 
@@ -80,7 +76,3 @@ Trabajo_Bootstrap_Tema3/
 └── README.md
 ```
 
-## Autor
-
-Salah Rachid Al-saleh · CFGS DAW a distancia · IES Kursaal (Cádiz).
-Repositorio propuesto: `diw-tema3-bootstrap-libreria` (GitHub: `salah346`).

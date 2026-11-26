@@ -1,33 +1,29 @@
-/* ==========================================================================
+/* 
    app.js - Comportamiento del proyecto "Librería Kursaal"
    Tema 3: CSS / Bootstrap 5.3. Código comentado para la rúbrica.
-   ========================================================================== */
+    */
 
 // Esperamos a que el DOM esté listo antes de buscar elementos.
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ------------------------------------------------------------------------
+  
   // 1) Año actual en el pie de página (evita dejar el año fijo)
-  // ------------------------------------------------------------------------
+  
   const anio = document.getElementById('anioActual');
   if (anio) {
     anio.textContent = new Date().getFullYear();
   }
 
-  // ------------------------------------------------------------------------
   // 2) Contador del carrito: lee los artículos guardados en localStorage.
   //    Si no hay nada, muestra 0.
-  // ------------------------------------------------------------------------
   const articulos = JSON.parse(localStorage.getItem('carrito') || '[]');
   const contador = document.getElementById('contadorCarrito');
   if (contador) {
     contador.textContent = articulos.length;
   }
 
-  // ------------------------------------------------------------------------
   // 3) Botones "Añadir al carrito": guardan el libro y abren un modal de
   //    confirmación (componente Modal de Bootstrap).
-  // ------------------------------------------------------------------------
   const botonesAnadir = document.querySelectorAll('.btn-anadir');
   botonesAnadir.forEach((boton) => {
     boton.addEventListener('click', () => {
@@ -55,10 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ------------------------------------------------------------------------
   // 4) Tabla del carrito: recalcula la fila de total cuando cambia una
   //    cantidad (propiedades de tablas trabajadas en CSS).
-  // ------------------------------------------------------------------------
   const tablaCarrito = document.getElementById('tablaCarrito');
   if (tablaCarrito) {
     const cantidades = tablaCarrito.querySelectorAll('.cantidad');
@@ -80,10 +74,8 @@ document.addEventListener('DOMContentLoaded', () => {
     recalcular();
   }
 
-  // ------------------------------------------------------------------------
   // 5) Formulario de envío: muestra u oculta la dirección del locker según
   //    la opción elegida (radio) y calcula el coste de envío.
-  // ------------------------------------------------------------------------
   const formularioEnvio = document.getElementById('formularioEnvio');
   if (formularioEnvio) {
     const opciones = formularioEnvio.querySelectorAll('input[name="entrega"]');
@@ -112,17 +104,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ------------------------------------------------------------------------
   // 6) Botón de imprimir la factura (usa los estilos @media print del CSS)
-  // ------------------------------------------------------------------------
   const botonImprimir = document.getElementById('botonImprimir');
   if (botonImprimir) {
     botonImprimir.addEventListener('click', () => window.print());
   }
 
-  // ------------------------------------------------------------------------
   // 7) Tooltips de Bootstrap en los botones con data-bs-toggle="tooltip"
-  // ------------------------------------------------------------------------
   if (window.bootstrap && bootstrap.Tooltip) {
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((elemento) => {
       new bootstrap.Tooltip(elemento);
