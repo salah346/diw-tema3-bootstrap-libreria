@@ -12,8 +12,8 @@ elaborada con **Bootstrap 5.3** y una hoja de estilos propia.
 
 ## Cómo verlo
 
-No necesita servidor ni instalación: abre `index.html` en el navegador.
-Bootstrap está descargado en `vendor/`, así que funciona sin conexión.
+No necesita instalación: abre `index.html` en el navegador con conexión.
+Bootstrap 5.3 se carga desde CDN dentro de `css/estilos.css` (@import).
 
 Si prefieres servirlo localmente:
 
@@ -70,9 +70,8 @@ Después visita `http://localhost:8000`.
 ```
 Trabajo_Bootstrap_Tema3/
 ├── assets/img/          Portadas SVG creadas para el proyecto
-├── css/estilos.css      CSS propio, totalmente comentado
+├── css/estilos.css      Bootstrap por CDN + 65 líneas de CSS propio
 ├── js/app.js            Carrito, totales, locker, validación y modal
-├── vendor/              Bootstrap 5.3.3 (CSS + JS bundle) en local
 ├── index.html
 ├── libro.html
 ├── carrito.html
