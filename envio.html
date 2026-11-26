@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     Librería Kursaal - Datos de envío
+     Plantillas Bootstrap: Navbar, Breadcrumb, Form (validación), Cards,
+     Button group y Alert. CSS propio: .contenedor-principal, ::before.
+     ========================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos de envío · Librería Kursaal</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Librería Kursaal</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="libro.html">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="envio.html">Envío</a></li>
+        </ul>
+        <a class="btn btn-outline-light position-relative" href="carrito.html">
+          Carrito <span class="badge rounded-pill bg-danger" id="contadorCarrito">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="contenedor-principal">
+    <nav aria-label="Ruta de navegación">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="carrito.html">Carrito</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Envío</li>
+      </ol>
+    </nav>
+
+    <h1 class="titulo-seccion mb-4">Datos de entrega</h1>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <!-- Formulario con validación visual de Bootstrap: was-validated,
+             is-valid / is-invalid y feedback; gestionado en app.js. -->
+        <form id="formularioEnvio" class="card shadow-sm p-4" novalidate>
+          <h2 class="h5 mb-3">Datos del cliente</h2>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nombre" class="form-label">Nombre y apellidos</label>
+              <input type="text" class="form-control" id="nombre" name="nombre" value="Salah Rachid Al-saleh" required>
+              <div class="invalid-feedback">Escribe tu nombre y apellidos.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="nombre@ejemplo.com" required>
+              <div class="invalid-feedback">Introduce un correo electrónico válido.</div>
+            </div>
+            <div class="col-md-4">
+              <label for="telefono" class="form-label">Teléfono</label>
+              <input type="tel" class="form-control" id="telefono" name="telefono" pattern="[0-9+ ]{9,15}" required>
+              <div class="invalid-feedback">Introduce un teléfono válido (9 a 15 dígitos).</div>
+            </div>
+            <div class="col-md-4">
+              <label for="provincia" class="form-label">Provincia</label>
+              <select class="form-select" id="provincia" name="provincia" required>
+                <option value="">Selecciona...</option>
+                <option value="cadiz" selected>Cádiz</option>
+                <option value="sevilla">Sevilla</option>
+                <option value="malaga">Málaga</option>
+              </select>
+              <div class="invalid-feedback">Selecciona una provincia.</div>
+            </div>
+            <div class="col-md-4">
+              <label for="codigoPostal" class="form-label">Código postal</label>
+              <input type="text" class="form-control" id="codigoPostal" name="codigoPostal" pattern="[0-9]{5}" required>
+              <div class="invalid-feedback">El código postal debe tener 5 dígitos.</div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <!-- Grupo de botones radios: domicilio o locker -->
+          <h2 class="h5 mb-3">Modo de entrega</h2>
+          <div class="btn-group w-100 mb-3" role="group" aria-label="Modo de entrega">
+            <input type="radio" class="btn-check" name="entrega" id="entregaDomicilio" value="domicilio" checked autocomplete="off">
+            <label class="btn btn-outline-primary" for="entregaDomicilio">A domicilio</label>
+
+            <input type="radio" class="btn-check" name="entrega" id="entregaLocker" value="locker" autocomplete="off">
+            <label class="btn btn-outline-primary" for="entregaLocker">En locker</label>
+          </div>
+
+          <!-- Bloques que se muestran u ocultan según la opción elegida -->
+          <div id="bloqueDomicilio">
+            <label for="direccion" class="form-label">Dirección completa</label>
+            <input type="text" class="form-control" id="direccion" name="direccion" placeholder="Calle, número, piso..." required>
+            <div class="invalid-feedback">Escribe la dirección de entrega.</div>
+          </div>
+
+          <div id="bloqueLocker" hidden>
+            <label for="locker" class="form-label">Identificador del locker</label>
+            <input type="text" class="form-control" id="locker" name="locker" placeholder="Ej. LK-CAD-018">
+          </div>
+
+          <div class="mb-3 mt-3">
+            <label for="comentarios" class="form-label">Comentarios para el repartidor <span class="text-muted">(opcional)</span></label>
+            <textarea class="form-control" id="comentarios" name="comentarios" rows="3"></textarea>
+          </div>
+
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="acepto" name="acepto" required>
+            <label class="form-check-label" for="acepto">Acepto las condiciones de venta y devolución.</label>
+            <div class="invalid-feedback">Debes aceptar las condiciones para continuar.</div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary">Confirmar envío</button>
+            <a href="carrito.html" class="btn btn-outline-secondary">Volver al carrito</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Plantilla Bootstrap: Card de resumen -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-dark text-white">Resumen del pedido</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between"><span>3 libros</span><span>65,40 €</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span>Envío</span><span id="costeEnvio">4,95 €</span></li>
+            <li class="list-group-item d-flex justify-content-between fw-bold"><span>Total</span><span>70,35 €</span></li>
+          </ul>
+          <div class="card-body">
+            <div class="alert alert-info aviso-importante mb-0" role="alert">
+              El importe del envío cambia automáticamente al elegir locker.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-light py-4 mt-5 no-imprimir">
+    <div class="container text-center">
+      <p class="mb-0">Librería Kursaal · Diseño de Interfaces Web · IES Kursaal · &copy; <span id="anioActual">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

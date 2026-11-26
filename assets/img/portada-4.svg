@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560" role="img" aria-label="Portada del libro La casa de papel vieja">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd7e14"/><stop offset="1" stop-color="#a61e4d"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#g)"/>
+  <rect x="90" y="150" width="220" height="250" fill="#ffffff" opacity=".14"/>
+  <path d="M70 150 L200 70 L330 150Z" fill="#ffffff" opacity=".22"/>
+  <text x="200" y="300" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="38" font-weight="bold">LA CASA</text>
+  <text x="200" y="346" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="32" font-weight="bold">DE PAPEL VIEJA</text>
+  <text x="200" y="430" text-anchor="middle" fill="#ffe8cc" font-family="Arial, sans-serif" font-size="19">Misterio y memoria</text>
+  <text x="200" y="505" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" opacity=".8">Librería Kursaal</text>
+</svg>

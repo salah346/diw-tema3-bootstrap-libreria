@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560" role="img" aria-label="Portada del libro Mapas del tiempo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#198754"/><stop offset="1" stop-color="#0f5132"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#g)"/>
+  <path d="M0 420 Q100 350 200 420 T400 420 L400 560 L0 560Z" fill="#ffffff" opacity=".12"/>
+  <path d="M0 470 Q100 400 200 470 T400 470 L400 560 L0 560Z" fill="#ffffff" opacity=".18"/>
+  <text x="200" y="230" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="44" font-weight="bold">MAPAS</text>
+  <text x="200" y="284" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="44" font-weight="bold">DEL TIEMPO</text>
+  <text x="200" y="340" text-anchor="middle" fill="#d1e7dd" font-family="Arial, sans-serif" font-size="20">Crónicas de viaje</text>
+  <text x="200" y="500" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" opacity=".8">Librería Kursaal</text>
+</svg>

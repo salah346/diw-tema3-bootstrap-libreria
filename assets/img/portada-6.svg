@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560" role="img" aria-label="Portada del libro Historias minimalistas">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f9fa"/><stop offset="1" stop-color="#dee2e6"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#g)"/>
+  <rect x="36" y="36" width="328" height="488" fill="#ffffff" stroke="#212529" stroke-width="2"/>
+  <line x1="80" y1="150" x2="320" y2="150" stroke="#212529" stroke-width="3"/>
+  <line x1="80" y1="360" x2="320" y2="360" stroke="#212529" stroke-width="1"/>
+  <text x="200" y="240" text-anchor="middle" fill="#212529" font-family="Arial, sans-serif" font-size="34" font-weight="bold">HISTORIAS</text>
+  <text x="200" y="290" text-anchor="middle" fill="#212529" font-family="Arial, sans-serif" font-size="30">MINIMALISTAS</text>
+  <text x="200" y="410" text-anchor="middle" fill="#495057" font-family="Georgia, serif" font-size="20" font-style="italic">Relatos breves</text>
+  <text x="200" y="490" text-anchor="middle" fill="#6c757d" font-family="Arial, sans-serif" font-size="15">Librería Kursaal</text>
+</svg>

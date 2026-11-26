@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     Librería Kursaal - Ficha de producto
+     Plantillas Bootstrap: Navbar, Breadcrumb, Card, Table, Accordion,
+     Modal y Button group. CSS propio: .detalle-libro, .tabla-artesanal.
+     ========================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del libro · Librería Kursaal</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Librería Kursaal</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="libro.html">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="envio.html">Envío</a></li>
+        </ul>
+        <a class="btn btn-outline-light position-relative" href="carrito.html">
+          Carrito <span class="badge rounded-pill bg-danger" id="contadorCarrito">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="contenedor-principal">
+    <nav aria-label="Ruta de navegación">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="index.html">Novedades</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Código y cafeína</li>
+      </ol>
+    </nav>
+
+    <h1 class="titulo-seccion mb-4">Código y cafeína</h1>
+
+    <!-- Contenedor flex propio (.detalle-libro) con imagen y texto -->
+    <div class="detalle-libro">
+      <figure>
+        <img src="assets/img/portada-2.svg" class="portada-libro" alt="Portada del libro Código y cafeína">
+        <figcaption class="text-center text-muted small mt-2">Portada del libro</figcaption>
+      </figure>
+
+      <div>
+        <p class="lead">Una guía directa y práctica para crear aplicaciones web con HTML, CSS y JavaScript.</p>
+        <p>
+          <span class="badge bg-dark">Tecnología</span>
+          <span class="badge bg-secondary">Recomendado</span>
+          <span class="badge bg-success">Disponible</span>
+        </p>
+        <p class="precio fs-3">24,50 €</p>
+
+        <!-- Propiedades de tabla aplicadas en CSS: border-collapse, caption-side,
+             vertical-align y :nth-child para las filas impares. -->
+        <table class="tabla-artesanal">
+          <caption>Ficha técnica del libro</caption>
+          <tbody>
+            <tr><th scope="row">Autor</th><td>Marina Ríos</td></tr>
+            <tr><th scope="row">Editorial</th><td>Ediciones Kursaal</td></tr>
+            <tr><th scope="row">ISBN</th><td>978-84-12345-67-2</td></tr>
+            <tr><th scope="row">Páginas</th><td>312</td></tr>
+            <tr><th scope="row">Idioma</th><td>Español</td></tr>
+            <tr><th scope="row">Envío</th><td>24 h · 4,95 € (locker 2,95 €)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="btn-group" role="group" aria-label="Acciones del producto">
+          <button class="btn btn-primary btn-anadir" data-id="2" data-titulo="Código y cafeína" data-precio="24.50">
+            Añadir al carrito
+          </button>
+          <a class="btn btn-outline-primary" href="carrito.html" data-bs-toggle="tooltip" title="Ir al carrito">Ver carrito</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plantilla Bootstrap: Accordion con preguntas de contenido del tema -->
+    <section class="mt-5">
+      <h2 class="h4 mb-3">Contenido del libro</h2>
+      <div class="accordion" id="acordeonLibro">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#parteUno" aria-expanded="true" aria-controls="parteUno">
+              Parte 1 · Estructura y semántica
+            </button>
+          </h2>
+          <div id="parteUno" class="accordion-collapse collapse show" data-bs-parent="#acordeonLibro">
+            <div class="accordion-body">Etiquetas semánticas, formularios y buenas prácticas de HTML.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#parteDos" aria-expanded="false" aria-controls="parteDos">
+              Parte 2 · CSS y componentes
+            </button>
+          </h2>
+          <div id="parteDos" class="accordion-collapse collapse" data-bs-parent="#acordeonLibro">
+            <div class="accordion-body">Selectores, tablas, imágenes, contenedores y plantillas de Bootstrap 5.3.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#parteTres" aria-expanded="false" aria-controls="parteTres">
+              Parte 3 · Proyecto final
+            </button>
+          </h2>
+          <div id="parteTres" class="accordion-collapse collapse" data-bs-parent="#acordeonLibro">
+            <div class="accordion-body">Montaje de una tienda completa con carrito, factura y envío.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="alert alert-warning mt-4" role="alert">
+      Los pedidos realizados antes de las 14:00 h salen el mismo día laborable.
+    </div>
+  </main>
+
+  <!-- Plantilla Bootstrap: Modal de confirmación gestionado desde app.js -->
+  <div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="tituloModal">Libro añadido</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="textoConfirmacion" class="mb-0">Añadido al carrito.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Seguir mirando</button>
+          <a href="carrito.html" class="btn btn-primary">Ir al carrito</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-light py-4 mt-5 no-imprimir">
+    <div class="container text-center">
+      <p class="mb-0">Librería Kursaal · Diseño de Interfaces Web · IES Kursaal · &copy; <span id="anioActual">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

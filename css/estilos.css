@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Proyecto: Librería Kursaal - Trabajo de Bootstrap (Tema 3: CSS)
+   Autor: Salah Rachid Al-saleh (DAW - IES Kursaal)
+   --------------------------------------------------------------------------
+   Este fichero complementa Bootstrap 5.3. TODAS las reglas llevan comentario
+   para explicar qué selector y qué propiedad del temario se está aplicando.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SELECTORES BÁSICOS: selector de elemento y selector universal
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* propiedad de contenedor: el padding no suma ancho */
+}
+
+body {
+  margin: 0;                         /* propiedad de contenedor */
+  min-height: 100vh;                 /* propiedad de contenedor: alto mínimo */
+  font-family: "Segoe UI", Arial, sans-serif; /* propiedad de texto */
+  font-size: 1rem;                   /* propiedad de texto: tamaño */
+  line-height: 1.6;                  /* propiedad de texto: interlineado */
+  color: #212529;                    /* propiedad de texto: color */
+  background-color: #f8f7f4;         /* propiedad de contenedor: fondo */
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif; /* propiedad de texto */
+  letter-spacing: 0.5px;             /* propiedad de texto: espaciado */
+}
+
+/* --------------------------------------------------------------------------
+   2. SELECTOR DE CLASS: aplicable a cualquier elemento con esa clase
+   -------------------------------------------------------------------------- */
+.portada-libro {
+  width: 100%;                       /* propiedad de imagen: ancho */
+  height: 360px;                     /* propiedad de imagen: alto fijo */
+  object-fit: cover;                 /* propiedad de imagen: recorta sin deformar */
+  object-position: center top;       /* propiedad de imagen: punto de enfoque */
+  border-radius: 0.75rem;            /* propiedad de imagen/contenedor: esquinas */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); /* propiedad de imagen: sombra */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.precio {
+  font-weight: 700;                  /* propiedad de texto: grosor */
+  color: #0a58ca;                    /* propiedad de texto: color */
+  text-transform: uppercase;         /* propiedad de texto: mayúsculas */
+}
+
+.texto-destacado {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35); /* propiedad de texto: sombra */
+  text-decoration: none;             /* propiedad de texto: sin subrayado */
+}
+
+/* --------------------------------------------------------------------------
+   3. SELECTOR DE ID: regla única para el carrusel principal
+   -------------------------------------------------------------------------- */
+#carouselDestacados {
+  max-width: 900px;                  /* propiedad de contenedor: ancho máximo */
+  margin: 0 auto 2rem auto;          /* propiedad de contenedor: centrado */
+  border-radius: 1rem;               /* propiedad de contenedor */
+  overflow: hidden;                  /* propiedad de contenedor: recorta hijos */
+}
+
+/* --------------------------------------------------------------------------
+   4. SELECTOR DESCENDIENTE: todos los .card-title dentro de .card
+   -------------------------------------------------------------------------- */
+.card .card-title {
+  font-size: 1.15rem;                /* propiedad de texto */
+  text-transform: capitalize;        /* propiedad de texto */
+}
+
+/* --------------------------------------------------------------------------
+   5. SELECTOR DE HIJO DIRECTO (>): sólo enlaces hijos directos de .list-group
+   -------------------------------------------------------------------------- */
+.list-group > a {
+  text-decoration: none;             /* propiedad de texto */
+  border-left: 3px solid transparent;/* propiedad de contenedor: borde */
+}
+
+/* --------------------------------------------------------------------------
+   6. SELECTOR DE ATRIBUTO [ ]: marca los enlaces que abren pestaña nueva
+   -------------------------------------------------------------------------- */
+a[target="_blank"]::after {
+  content: " ↗";                     /* pseudo-elemento ::after */
+  font-size: 0.8em;                  /* propiedad de texto */
+}
+
+/* --------------------------------------------------------------------------
+   7. PSEUDOCLASES: :hover, :focus-visible, :nth-child, :first-of-type, :not()
+   -------------------------------------------------------------------------- */
+.portada-libro:hover {
+  transform: translateY(-4px) scale(1.02); /* propiedad de imagen: transform */
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+  color: #ffd43b !important;         /* propiedad de texto: color en interacción */
+  text-decoration: underline;        /* propiedad de texto */
+}
+
+/* Property de tabla: filas impares con otro fondo usando :nth-child(odd) */
+#tablaCarrito tbody tr:nth-child(odd) {
+  background-color: #f1f6ff;         /* propiedad de tabla/contenedor */
+}
+
+#tablaFactura tbody tr:first-of-type td {
+  font-weight: 600;                  /* :first-of-type + propiedad de texto */
+}
+
+.btn:not(.btn-link) {
+  letter-spacing: 0.4px;             /* propiedad de texto aplicada a botones */
+}
+
+/* --------------------------------------------------------------------------
+   8. PROPIEDADES DE TABLA: border-collapse, caption-side, table-layout...
+   -------------------------------------------------------------------------- */
+.tabla-artesanal {
+  border-collapse: collapse;         /* propiedad de tabla: unir bordes */
+  border-spacing: 0;                 /* propiedad de tabla: separación */
+  caption-side: top;                 /* propiedad de tabla: título arriba */
+  table-layout: fixed;               /* propiedad de tabla: ancho fijo */
+  width: 100%;                       /* propiedad de tabla/contenedor */
+  margin-bottom: 1.5rem;             /* propiedad de contenedor */
+}
+
+.tabla-artesanal caption {
+  font-style: italic;                /* propiedad de texto */
+  text-align: left;                  /* propiedad de texto: alineación */
+  padding-bottom: 0.5rem;            /* propiedad de contenedor */
+}
+
+.tabla-artesanal th,
+.tabla-artesanal td {
+  vertical-align: middle;            /* propiedad de tabla: alineación vertical */
+  padding: 0.75rem;                  /* propiedad de contenedor */
+  border: 1px solid #dee2e6;         /* propiedad de tabla/contenedor */
+}
+
+/* --------------------------------------------------------------------------
+   9. PROPIEDADES DE CONTENEDOR: max-width, padding, margin, flex/grid, gap
+   -------------------------------------------------------------------------- */
+.contenedor-principal {
+  max-width: 1140px;                 /* propiedad de contenedor */
+  margin: 2rem auto;                 /* propiedad de contenedor */
+  padding: 1.5rem;                   /* propiedad de contenedor */
+  background-color: #ffffff;         /* propiedad de contenedor */
+  border: 1px solid #e9ecef;         /* propiedad de contenedor */
+  border-radius: 1rem;               /* propiedad de contenedor */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.rejilla-libros {
+  display: grid;                     /* propiedad de contenedor: grid */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;                       /* propiedad de contenedor: separación */
+}
+
+.detalle-libro {
+  display: flex;                     /* propiedad de contenedor: flex */
+  flex-wrap: wrap;                   /* propiedad de contenedor */
+  gap: 2rem;                         /* propiedad de contenedor */
+  align-items: flex-start;           /* propiedad de contenedor */
+}
+
+.detalle-libro > figure {
+  flex: 1 1 260px;                   /* propiedad de contenedor */
+}
+
+.detalle-libro > div {
+  flex: 2 1 420px;                   /* propiedad de contenedor */
+}
+
+/* --------------------------------------------------------------------------
+   10. PSEUDOELEMENTO ::before para decorar los encabezados de sección
+   -------------------------------------------------------------------------- */
+.titulo-seccion::before {
+  content: "◆ ";                     /* pseudo-elemento ::before */
+  color: #0d6efd;                    /* propiedad de texto */
+}
+
+.aviso-importante::before {
+  content: "⚠ ";                     /* pseudo-elemento ::before */
+}
+
+/* --------------------------------------------------------------------------
+   11. IMÁGENES: object-fit, opacity, filter y border-radius
+   -------------------------------------------------------------------------- */
+.miniatura-carrito {
+  width: 70px;                       /* propiedad de imagen */
+  height: 90px;                      /* propiedad de imagen */
+  object-fit: cover;                 /* propiedad de imagen */
+  border-radius: 0.4rem;             /* propiedad de imagen */
+  opacity: 0.95;                     /* propiedad de imagen */
+}
+
+.portada-carousel {
+  width: 100%;                       /* propiedad de imagen */
+  height: 420px;                     /* propiedad de imagen */
+  object-fit: cover;                 /* propiedad de imagen */
+  filter: saturate(1.1) brightness(0.85); /* propiedad de imagen: filtro */
+}
+
+/* --------------------------------------------------------------------------
+   12. MEDIA QUERY: adaptación a pantallas pequeñas (viewport)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .contenedor-principal {
+    margin: 1rem;                     /* propiedad de contenedor */
+    padding: 1rem;                    /* propiedad de contenedor */
+  }
+
+  .portada-libro,
+  .portada-carousel {
+    height: 260px;                    /* propiedad de imagen */
+  }
+
+  .tabla-artesanal {
+    table-layout: auto;               /* propiedad de tabla */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. ESTILOS DE IMPRESIÓN: la factura se imprime limpia
+   -------------------------------------------------------------------------- */
+@media print {
+  .navbar,
+  .btn,
+  .no-imprimir {
+    display: none !important;        /* propiedad de contenedor */
+  }
+
+  .contenedor-principal {
+    box-shadow: none;                /* propiedad de contenedor */
+    border: 0;                       /* propiedad de contenedor */
+  }
+
+  body {
+    background-color: #ffffff;       /* propiedad de contenedor */
+  }
+}

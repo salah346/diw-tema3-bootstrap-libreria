@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     Librería Kursaal - Carrito
+     Plantillas Bootstrap: Navbar, Breadcrumb, Table, Alert y botones.
+     CSS propio: #tablaCarrito (selector de id) y :nth-child(odd) para filas.
+     ========================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito · Librería Kursaal</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Librería Kursaal</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="libro.html">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="envio.html">Envío</a></li>
+        </ul>
+        <a class="btn btn-outline-light position-relative" href="carrito.html">
+          Carrito <span class="badge rounded-pill bg-danger" id="contadorCarrito">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="contenedor-principal">
+    <nav aria-label="Ruta de navegación">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Carrito</li>
+      </ol>
+    </nav>
+
+    <h1 class="titulo-seccion mb-4">Tu carrito</h1>
+
+    <!-- Tabla con propiedades trabajadas: border-collapse, caption-side,
+         table-layout, vertical-align y selector :nth-child(odd). -->
+    <div class="table-responsive">
+      <table class="table tabla-artesanal" id="tablaCarrito">
+        <caption>Resumen de artículos seleccionados</caption>
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Imagen</th>
+            <th scope="col">Libro</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Subtotal</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-precio="19.90">
+            <td><img src="assets/img/portada-1.svg" class="miniatura-carrito" alt="El último verano"></td>
+            <td>El último verano</td>
+            <td>19,90 €</td>
+            <td><input type="number" class="form-control cantidad" value="1" min="1" max="10" aria-label="Cantidad de El último verano"></td>
+            <td class="subtotal">19.90 €</td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Eliminar">Eliminar</button></td>
+          </tr>
+          <tr data-precio="24.50">
+            <td><img src="assets/img/portada-2.svg" class="miniatura-carrito" alt="Código y cafeína"></td>
+            <td>Código y cafeína</td>
+            <td>24,50 €</td>
+            <td><input type="number" class="form-control cantidad" value="1" min="1" max="10" aria-label="Cantidad de Código y cafeína"></td>
+            <td class="subtotal">24.50 €</td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Eliminar">Eliminar</button></td>
+          </tr>
+          <tr data-precio="21.00">
+            <td><img src="assets/img/portada-3.svg" class="miniatura-carrito" alt="Mapas del tiempo"></td>
+            <td>Mapas del tiempo</td>
+            <td>21,00 €</td>
+            <td><input type="number" class="form-control cantidad" value="1" min="1" max="10" aria-label="Cantidad de Mapas del tiempo"></td>
+            <td class="subtotal">21.00 €</td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Eliminar">Eliminar</button></td>
+          </tr>
+        </tbody>
+        <tfoot class="table-light">
+          <tr>
+            <th colspan="4" scope="row" class="text-end">Total</th>
+            <td id="totalCarrito" class="precio">65.40 €</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="alert alert-success aviso-importante" role="alert">
+      Has superado los 50 €: el envío a domicilio es gratis.
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a href="envio.html" class="btn btn-primary">Continuar con el envío</a>
+      <a href="factura.html" class="btn btn-outline-secondary">Ver factura de ejemplo</a>
+      <a href="index.html" class="btn btn-link">Seguir comprando</a>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-light py-4 mt-5 no-imprimir">
+    <div class="container text-center">
+      <p class="mb-0">Librería Kursaal · Diseño de Interfaces Web · IES Kursaal · &copy; <span id="anioActual">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
